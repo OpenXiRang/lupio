@@ -6,7 +6,7 @@ lang: bsv
 identity:
   slug: lupio-xirang-bsv
   display_name: gem5 LupIO I/O suite
-  summary: Unified gem5 RISC-V LupIO-SYS, TTY, TMR, PIC, and RNG peripheral suite.
+  summary: Unified gem5 RISC-V LupIO-SYS, TTY, TMR, PIC, RNG, and optional RTC/IPI/BLK peripheral suite.
   category: peripheral
   subcategories:
   - lupio
@@ -24,7 +24,11 @@ contract:
   - name: irq
     kind: level
 params: {}
-features: {}
+features:
+  fullSuite:
+    type: bool
+    default: false
+    desc: Enable gem5 LupIO-RTC, LupIO-IPI, and LupIO-BLK peripheral extensions
 test:
   unused:
   - tmr_load
@@ -36,6 +40,8 @@ test:
   - tmr_ctrl_wr
   - tty_wr
   - tty_wr_wr
+  extra:
+  - fullSuite: true
 emit:
 - kind: bsv
   package: Lupio

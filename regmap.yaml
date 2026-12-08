@@ -43,6 +43,56 @@ regs:
     offset: 0x40
     desc: LupIO-RNG LFSR random output
     fields: [{ name: val, width: 32, sw: r, hw: w }]
+  - name: rtc_sec
+    offset: 0x50
+    desc: LupIO-RTC seconds counter
+    feature: fullSuite
+    fields: [{ name: val, width: 32, sw: r, hw: w, volatile: true }]
+  - name: rtc_ctrl
+    offset: 0x54
+    desc: LupIO-RTC divider step control (bit0 enable)
+    feature: fullSuite
+    fields: [{ name: val, width: 32, sw: rw, hw: r, reset: 1 }]
+  - name: ipi_set
+    offset: 0x70
+    desc: LupIO-IPI set bitmask W1S
+    feature: fullSuite
+    fields: [{ name: val, width: 32, sw: w, hw: na, swmod: true, wrdata: true, reset: 0 }]
+  - name: ipi_clr
+    offset: 0x74
+    desc: LupIO-IPI clear bitmask W1C
+    feature: fullSuite
+    fields: [{ name: val, width: 32, sw: w, hw: na, swmod: true, wrdata: true, reset: 0 }]
+  - name: ipi_sts
+    offset: 0x78
+    desc: LupIO-IPI active mask
+    feature: fullSuite
+    fields: [{ name: val, width: 32, sw: r, hw: w, volatile: true }]
+  - name: blk_cmd
+    offset: 0x80
+    desc: LupIO-BLK command (bit0 write, bit1 read)
+    feature: fullSuite
+    fields: [{ name: val, width: 32, sw: w, hw: na, swmod: true, wrdata: true, reset: 0 }]
+  - name: blk_lba
+    offset: 0x84
+    desc: LupIO-BLK sector word LBA (0..31)
+    feature: fullSuite
+    fields: [{ name: val, width: 32, sw: rw, hw: r, reset: 0 }]
+  - name: blk_wdata
+    offset: 0x88
+    desc: LupIO-BLK write data word
+    feature: fullSuite
+    fields: [{ name: val, width: 32, sw: rw, hw: r, reset: 0 }]
+  - name: blk_rdata
+    offset: 0x8C
+    desc: LupIO-BLK read data word
+    feature: fullSuite
+    fields: [{ name: val, width: 32, sw: r, hw: w, volatile: true }]
+  - name: blk_sts
+    offset: 0x90
+    desc: LupIO-BLK status (bit0 done, bit1 err, bit31 IRQ active)
+    feature: fullSuite
+    fields: [{ name: val, width: 32, sw: r, hw: w, volatile: true }]
   - name: arch_id
     offset: 0xF4
     desc: architecture identifier

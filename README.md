@@ -1,14 +1,8 @@
 # lupio
 
-gem5 RISC-V LupIO reference I/O suite combining LupIO-SYS, LupIO-TTY, LupIO-TMR, LupIO-PIC, and LupIO-RNG.
+Unified gem5 / QEMU RISC-V LupIO peripheral suite (`RegIf` APB4 slave).
 
-## Registers
+## Features
 
-| Offset | Name | Description |
-| :---: | :---: | :---: |
-| 0x00..0x04 | `sys_halt` / `sys_reboot` | LupIO-SYS halt & reboot triggers |
-| 0x10..0x18 | `tty_wr` / `tty_rd` / `tty_stat` | LupIO-TTY console port & TX/RX status |
-| 0x20..0x28 | `tmr_time` / `tmr_load` / `tmr_ctrl` | LupIO-TMR free-running timer & reload/IRQ |
-| 0x30..0x38 | `pic_pend` / `pic_mask` / `pic_en` | LupIO-PIC 32-source interrupt controller |
-| 0x40 | `rng_data` | LupIO-RNG hardware PRNG word |
-
+- Baseline (`fullSuite: false`): `LupIO-SYS` (halt/reboot), `LupIO-TTY` (TX/RX loopback), `LupIO-TMR` (time & countdown IRQ), `LupIO-PIC` (32-source mask), `LupIO-RNG` (LFSR).
+- Optional full gem5 LupIO suite (`fullSuite: true`): `LupIO-RTC` (`0x50..0x5C` calendar/counter), `LupIO-IPI` (`0x70..0x78` inter-processor interrupt), and `LupIO-BLK` (`0x80..0x94` block read/write + IRQ).
