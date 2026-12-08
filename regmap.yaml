@@ -1,0 +1,57 @@
+ip: lupio
+contract: { aw: 8, dw: 32 }
+base: 0x10019000
+size: 0x100
+regs:
+  - name: sys_halt
+    offset: 0x00
+    desc: LupIO-SYS halt trigger
+    fields: [{ name: val, width: 32, sw: rw, hw: r, swmod: true, reset: 0 }]
+  - name: sys_reboot
+    offset: 0x04
+    desc: LupIO-SYS reboot trigger
+    fields: [{ name: val, width: 32, sw: rw, hw: r, swmod: true, reset: 0 }]
+  - name: tty_wr
+    offset: 0x10
+    desc: LupIO-TTY TX byte
+    fields: [{ name: val, width: 32, sw: rw, hw: r, swmod: true, reset: 0 }]
+  - name: tty_rd
+    offset: 0x14
+    desc: LupIO-TTY RX/loopback byte
+    fields: [{ name: val, width: 32, sw: r, hw: w }]
+  - name: tmr_time
+    offset: 0x20
+    desc: LupIO-TMR free-running counter
+    fields: [{ name: val, width: 32, sw: r, hw: w }]
+  - name: tmr_load
+    offset: 0x24
+    desc: LupIO-TMR reload compare value
+    fields: [{ name: val, width: 32, sw: rw, hw: r, reset: 0 }]
+  - name: tmr_ctrl
+    offset: 0x28
+    desc: LupIO-TMR control (bit0=ie, bit1=expired W1C)
+    fields: [{ name: val, width: 32, sw: rw, hw: rw, swmod: true, reset: 0 }]
+  - name: pic_pend
+    offset: 0x30
+    desc: LupIO-PIC 32-source pending bits
+    fields: [{ name: val, width: 32, sw: rw, hw: rw, reset: 0 }]
+  - name: pic_en
+    offset: 0x34
+    desc: LupIO-PIC 32-source enable mask
+    fields: [{ name: val, width: 32, sw: rw, hw: r, reset: 0 }]
+  - name: rng_data
+    offset: 0x40
+    desc: LupIO-RNG LFSR random output
+    fields: [{ name: val, width: 32, sw: r, hw: w }]
+  - name: arch_id
+    offset: 0xF4
+    desc: architecture identifier
+    fields: [{ name: val, width: 32, sw: r, hw: w, reset: 0 }]
+  - name: cap
+    offset: 0xF8
+    desc: hardware capability mask
+    fields: [{ name: val, width: 32, sw: r, hw: w, reset: 0 }]
+  - name: version
+    offset: 0xFC
+    desc: IP revision identifier
+    fields: [{ name: val, width: 32, sw: r, hw: w, reset: 0 }]

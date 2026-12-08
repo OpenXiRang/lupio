@@ -1,0 +1,50 @@
+name: lupio
+version: 0.1.0
+spec: '0.3'
+kind: ip
+lang: bsv
+identity:
+  slug: lupio-xirang-bsv
+  display_name: gem5 LupIO I/O suite
+  summary: Unified gem5 RISC-V LupIO-SYS, TTY, TMR, PIC, and RNG peripheral suite.
+  category: peripheral
+  subcategories:
+  - lupio
+  ip_family: lupio
+  integration_profile:
+  - apb4-slave
+  maturity: simulated
+contract:
+  version: 1
+  ctrl:
+    shape: flat
+    aw: 8
+    dw: 32
+  irq:
+  - name: irq
+    kind: level
+params: {}
+features: {}
+test:
+  unused:
+  - tmr_load
+  - pic_pend_in
+  - sys_halt
+  - sys_halt_wr
+  - sys_reboot
+  - sys_reboot_wr
+  - tmr_ctrl_wr
+  - tty_wr
+  - tty_wr_wr
+emit:
+- kind: bsv
+  package: Lupio
+  module: mkLupio
+  config_type: LupioCfg
+  interface: LupioIfc
+  ctrl: regs
+- kind: verilog-flat
+  bus: apb4
+deps:
+  hwcore: ^0.1
+  amba: ^0.1
